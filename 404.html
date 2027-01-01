@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<base href="https://dada.cm/">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dada · On prépare la maison</title>
+<meta name="description" content="Dada, c'est louer un logement sans rien laisser à la parole. Le site et l'application sont en préparation.">
+<meta name="theme-color" content="#0d0f12">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CM">
+<meta property="og:site_name" content="Dada">
+<meta property="og:title" content="On prépare la maison">
+<meta property="og:description" content="Dada, c'est louer un logement sans rien laisser à la parole. Le site et l'application sont en préparation.">
+<meta property="og:url" content="https://dada.cm/">
+<meta property="og:image" content="https://dada.cm/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preload" href="outfit.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: Outfit; src: url(outfit.woff2) format("woff2"); font-weight: 100 900; font-display: swap }
+@font-face { font-family: Jakarta; src: url(jakarta.woff2) format("woff2"); font-weight: 200 800; font-display: swap }
+* { box-sizing: border-box; margin: 0 }
+html { background: #0d0f12 }
+body { --bord: clamp(20px, 4.4vw, 76px); position: relative; min-height: 100svh; display: flex; flex-direction: column; overflow-x: hidden; color: #F7F2EA; font: 400 1rem/1.55 Jakarta, "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased }
+.image, .image img, canvas, .ombre { position: absolute; inset: 0; width: 100%; height: 100% }
+.image img { object-fit: cover; object-position: 66% 50% }
+.en-3d .image { visibility: hidden } canvas { opacity: 0; transition: opacity .9s } canvas.la { opacity: 1 }
+.ombre { background: linear-gradient(rgba(10,14,20,.38), rgba(10,14,20,0) 34%), linear-gradient(rgba(14,8,6,0) 58%, rgba(14,8,6,.62) 82%, rgba(12,7,5,.9)) }
+header, main, footer { position: relative; padding-inline: var(--bord) }
+header { padding-top: clamp(16px, 2.4vw, 34px) }
+header img { display: block; width: clamp(132px, 11vw, 168px); height: auto; margin-left: -8px }
+main { flex: 1; padding-block: clamp(28px, 7vh, 84px) 40px }
+h1 { font: 500 clamp(3.1rem, 7.3vw, 8rem)/.94 Outfit, "Helvetica Neue", Arial, sans-serif; letter-spacing: -.045em; text-shadow: 0 2px 40px rgba(8,10,16,.35) }
+footer { padding-bottom: clamp(18px, 2.2vw, 30px) }
+.pied { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 18px clamp(28px, 5vw, 88px); align-items: end; padding-top: 22px; border-top: 1px solid rgba(247,242,234,.28) }
+.pied p { max-width: 46ch; font-size: clamp(1rem, 1.25vw, 1.2rem); text-wrap: pretty }
+.pied a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; font: 500 clamp(1.1rem, 1.5vw, 1.45rem)/1 Outfit, sans-serif; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 calc(50% + .78em) / 100% 1px no-repeat; transition: background-size .35s cubic-bezier(.2,.7,.2,1) }
+.pied a:hover { background-size: 0 1px; background-position: 100% calc(50% + .78em) }
+a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 2px }
+small { display: block; margin-top: 16px; color: rgba(247,242,234,.72); font-size: .78rem }
+@media (max-aspect-ratio: 9/10) {
+  .image img { object-position: 50% 50% } main { padding-top: 26px } h1 { font-size: clamp(3.1rem, 16vw, 8rem) }
+  body { min-height: max(100svh, 700px) } .pied { display: flex; flex-wrap: wrap; gap: 0 26px } .pied p { flex: 1 0 100%; padding-bottom: 6px }
+}
+@media (max-width: 380px) { h1 { font-size: 3rem } }
+</style>
+</head>
+<body>
+<picture class="image"><source srcset="debout-soir.webp" media="(max-aspect-ratio: 9/10)"><img src="large-soir.webp" alt="Le soir, une maison en crépi ocre, toutes lumières allumées, sous un grand deuxième toit de tôle. Des collines au loin." fetchpriority="high"></picture>
+<canvas aria-hidden="true"></canvas><div class="ombre"></div>
+<header><img src="logo-sombre.svg" width="411" height="169" alt="Dada"></header>
+<main><h1>On prépare <br>la maison.</h1></main>
+<footer>
+  <div class="pied">
+    <p>Dada, c'est louer un logement sans rien laisser à la parole. Le site et l'application sont en préparation.</p>
+    <div><a href="mailto:hello@dada.cm">hello@dada.cm</a></div>
+    <div><a href="tel:+237692129212">+237 692 12 92 12</a></div>
+  </div>
+  <small>DaDa SARL, Garoua, Cameroun. RCCM RC/GOU/2026/B/500, NIU M102619034361E</small>
+</footer>
+<script src="scene.js"></script>
+</body>
+</html>
